@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投資家タイプ診断 | Akami Studio</title>
+<meta name="description" content="食事のクセで分かる、あなたの投資家タイプ。Akami Studioが贈る、おみくじ感覚の投資家診断。">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  background: #f3ede0;
+  color: #2a2520;
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fdfaf2;
+  box-shadow: 0 0 60px rgba(40, 20, 10, 0.06);
+  position: relative;
+}
+
+header {
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid #e8e0cc;
+  text-align: center;
+  background: #fdfaf2;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #2a2520;
+  letter-spacing: 0.08em;
+}
+
+header .brand {
+  font-size: 10px;
+  color: #8a2828;
+  margin-top: 5px;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+}
+
+#chat {
+  flex: 1;
+  padding: 24px 20px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 13px 17px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  animation: fadeIn 0.45s ease;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble.bot {
+  background: #f1e8d4;
+  color: #2a2520;
+  border-bottom-left-radius: 5px;
+  align-self: flex-start;
+}
+
+.bubble.user {
+  background: #8a2828;
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  align-self: flex-end;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px 18px;
+  background: #f1e8d4;
+  border-radius: 18px;
+  border-bottom-left-radius: 5px;
+  width: fit-content;
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  background: #aa9b7e;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+#answers {
+  padding: 12px 20px 22px;
+  border-top: 1px solid #e8e0cc;
+  background: #fdfaf2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+}
+
+#answers:empty {
+  display: none;
+}
+
+.option {
+  background: #fff;
+  border: 1.5px solid #d6cdb8;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+  color: #2a2520;
+  line-height: 1.55;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.option:hover {
+  border-color: #8a2828;
+  background: #fdf6f6;
+  transform: translateY(-1px);
+}
+
+.option:active {
+  transform: scale(0.98);
+}
+
+.option.start {
+  background: #8a2828;
+  color: #fff;
+  border-color: #8a2828;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.option.start:hover {
+  background: #6e1f1f;
+  border-color: #6e1f1f;
+}
+
+/* Result */
+.result {
+  padding: 8px 4px 24px;
+  animation: fadeIn 0.7s ease;
+  align-self: stretch;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 22px;
+  border: 1px solid #e8e0cc;
+  box-shadow: 0 4px 16px rgba(40, 20, 10, 0.04);
+}
+
+.result-label-top {
+  font-size: 11px;
+  color: #8c6f4a;
+  letter-spacing: 0.25em;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.result-type-name {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #2a2520;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.result-divider {
+  width: 40px;
+  height: 1px;
+  background: #8a2828;
+  margin: 16px auto;
+}
+
+.result-section {
+  margin: 18px 0;
+}
+
+.result-label {
+  font-size: 10px;
+  color: #8a2828;
+  letter-spacing: 0.25em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.result-essence {
+  font-size: 14px;
+  color: #4a4030;
+  line-height: 1.7;
+}
+
+.result-flavor {
+  background: #faf3e3;
+  border-left: 3px solid #8a2828;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2a2520;
+  line-height: 1.7;
+}
+
+.result-oneline {
+  text-align: center;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 17px;
+  margin: 26px 0 10px;
+  color: #8a2828;
+  letter-spacing: 0.05em;
+}
+
+.result-oneline-marks {
+  text-align: center;
+  color: #c8a9a9;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.result-hashtags {
+  text-align: center;
+  margin: 20px 0 6px;
+  font-size: 11px;
+  color: #aa9b7e;
+  letter-spacing: 0.12em;
+}
+
+.btn-restart {
+  background: transparent;
+  border: 1.5px solid #d6cdb8;
+  color: #4a4030;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.btn-restart:hover {
+  border-color: #8a2828;
+  color: #8a2828;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 10px;
+  color: #8c6f4a;
+  letter-spacing: 0.25em;
+  border-top: 1px solid #e8e0cc;
+}
+
+footer a {
+  color: #8a2828;
+  text-decoration: none;
+}
+
+@media (max-width: 380px) {
+  .bubble, .option { font-size: 14px; }
+  header h1 { font-size: 17px; }
+  .result-type-name { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>投資家タイプ診断</h1>
+    <div class="brand">AKAMI STUDIO</div>
+  </header>
+  <div id="chat"></div>
+  <div id="answers"></div>
+  <footer>presented by AKAMI STUDIO</footer>
+</div>
+
+<script>
+const questions = {
+  intro: {
+    text: 'ようこそ。\n食事のシーンを思い浮かべながら、3つの質問に直感で答えてください。あなたの投資家タイプを診断します。',
+    options: [
+      { label: '診断を始める', next: 'q1', start: true }
+    ]
+  },
+  q1: {
+    text: '食事のシーンで、自分らしさが一番出るのはどこ？',
+    options: [
+      { label: '食べている最中（量・選び方）', next: 'q2_a' },
+      { label: '注文・メニューを決める時', next: 'q2_b' },
+      { label: '食べ終えた後・人に話す時', next: 'q2_c' }
+    ]
+  },
+  q2_a: {
+    text: '目の前に大好物が並びました。あなたは？',
+    options: [
+      { label: '全部食べたくて止まらない', type: 1, next: 'q3' },
+      { label: '一通り見渡して、これだ、と一皿決める', type: 7, next: 'q3' },
+      { label: 'どれから食べようかとワクワクして次々試す', type: 6, next: 'q3' }
+    ]
+  },
+  q2_b: {
+    text: 'メニューを開いて、何を頼むか決める時は？',
+    options: [
+      { label: '口コミを延々読んで結局決められない', type: 4, next: 'q3' },
+      { label: '今日は水星逆行だから麺類は避けよう、と判断する', type: 5, next: 'q3' },
+      { label: 'メニューを見た瞬間に「これ」と決まって迷わない', type: 7, next: 'q3' }
+    ]
+  },
+  q2_c: {
+    text: '食事を終えました。次の行動は？',
+    options: [
+      { label: '微妙だったけど「払ったし」と完食、ちょっとお腹が痛い', type: 2, next: 'q3' },
+      { label: '食べ終わってすぐ、SNSに「〇〇産の絶品で〜」と詳しい解説付きで投稿する', type: 3, next: 'q3' },
+      { label: '「美味しかった、次は〇〇行こう」とすぐ次の食事が楽しみになる', type: 6, next: 'q3' }
+    ]
+  },
+  q3: {
+    text: '最後に。一緒に食べるなら、どんなスタイル？',
+    options: [
+      { label: '一人で黙々と', flavor: 'A', next: 'result' },
+      { label: '家族や恋人とじっくり', flavor: 'B', next: 'result' },
+      { label: '仲間とワイワイ', flavor: 'C', next: 'result' },
+      { label: '移動中にサッと', flavor: 'D', next: 'result' }
+    ]
+  }
+};
+
+const types = {
+  1: {
+    name: '食べ放題でお腹を壊すタイプ',
+    essence: '欲が止まらず、利益が出ても売り時を逃す。気づいたら口座（お腹）が痛い。',
+    flavors: {
+      A: '孤独なフードファイター。誰にも止められず、ポジションの皿が積み上がっていく。気づけば一人で食べきれない量を抱えている。',
+      B: '家族の前ではセーブするふりをして、見えないところでこっそりおかわり。お小遣いの範囲を超えても止まらない。',
+      C: 'SNSや飲み会の盛り上がりに乗って、勢いでオーバーポジション。仲間と一緒だと胃袋（リスク許容度）が膨らむ。',
+      D: 'コンビニをハシゴするように銘柄を次々買う。少しずつのつもりが積み重なって、気づけば手数料負け。'
+    },
+    oneline: '満腹サインは、もう来てる。'
+  },
+  2: {
+    name: 'ダメになったシャインマスカットを\n捨てられないタイプ',
+    essence: '現実を認めたくない、損切りできない。腐っても「まだイケる」と言い張る。',
+    flavors: {
+      A: '冷蔵庫の奥のシャインマスカットを一人で見つめるタイプ。誰にも相談しないから、塩漬け銘柄が静かに増えていく。',
+      B: '「これ捨てたら？」と言われても「まだ食べる」と意地を張る。家族には理解されないが、捨てるタイミングだけは決して来ない。',
+      C: '仲間には「大丈夫、戻るから」と笑顔で見せるが、内心は諦めている。同じ塩漬け仲間が周りに集まりやすい。',
+      D: 'いつもはサッと損切りできるはずなのに、なぜかこの一銘柄だけ握り続けている。理由は自分でも分からない。'
+    },
+    oneline: '腐る前に、皿を下げる勇気を。'
+  },
+  3: {
+    name: '食べてもいないのに\nグルメぶるタイプ',
+    essence: '承認欲求が強く、含み益を自慢する。確定する前から勝者気取り。',
+    flavors: {
+      A: '一人の時間に、想定外のリアクションを密かに練習しているタイプ。誰かに聞かれることを夢見て、含み益を心の中で語っている。',
+      B: '家族の前で「俺、〇〇株で当てた」と語るが、含み益のうちに語るので、確定益にたどり着かないことが多い。',
+      C: '飲み会で投資自慢が止まらない。実態は含み益で、損が出始めると話題をスルッと変える。',
+      D: '電車の中で利確報告だけ即ツイート。損切りツイートは絶対にしない、編集された人生を歩んでいる。'
+    },
+    oneline: 'その皿、まだ空っぽかも。'
+  },
+  4: {
+    name: '口コミを読み続けるタイプ',
+    essence: '決断力に欠け、悩んでいるうちにチャンスが過ぎていく。',
+    flavors: {
+      A: '一人で☆4.2と☆4.3を見比べ続けて、結局その日は何も食べずに帰るタイプ。情報収集が目的化している。',
+      B: '「どこ行く？」「そっちが決めて」を投資でもやっている。判断を周りに丸投げしがち。',
+      C: 'みんなが食べ始めてからようやく動く。出遅れて、一番美味しいところは終わっている。',
+      D: '電車の中で口コミを読み続けて、降りる駅を過ぎても決まらない。チャンスもそのまま通過している。'
+    },
+    oneline: 'そろそろメニューを閉じる時間。'
+  },
+  5: {
+    name: '血液型で料理を選ぶタイプ',
+    essence: '根拠が完全にズレている。チャートや占いなど、本質と関係ない情報で動く。',
+    flavors: {
+      A: '一人で星座占いを見ながら銘柄を決めるタイプ。本人は確信しているが、根拠を聞かれると説明できない。',
+      B: '「今日はラッキーカラーが赤だから」とパートナーに語るが、家族は静かに首をかしげている。',
+      C: '仲間内でも独特の理論を披露するが、当たった時だけ声が大きくなり、外した時は黙る。',
+      D: '移動中に占いアプリを見て即決。スピードはあるが、判断軸自体が現実と接続していない。'
+    },
+    oneline: '味は、星座では決まらない。'
+  },
+  6: {
+    name: '楽しみながら何でも食べるタイプ',
+    essence: '明るく好奇心旺盛。投資をプロセスごと楽しめる稀有なタイプ。',
+    flavors: {
+      A: '一人ご飯も新しいお店の開拓も楽しめる。投資もコツコツ続けて、いつの間にか実力をつけている。',
+      B: '家族と一緒に色々試す中で、投資の視野も広がっていく。長期で資産を育てるのに向いている。',
+      C: '飲み会で得た情報を自分なりに咀嚼して投資判断につなげる。社交性がそのまま利益に変わる稀有なタイプ。',
+      D: '移動の合間に新しいお店を発見するように、市場の小さな変化に気づける。フットワークが武器。'
+    },
+    oneline: '今日も、いただきます。'
+  },
+  7: {
+    name: '美味しい一皿を\n迷わず注文するタイプ',
+    essence: '目利きで決断力がある。投資で勝てる人の典型。',
+    flavors: {
+      A: '目利きの一匹狼。情報を集めたら誰にも相談せず判断を下す、それが当たる稀有なタイプ。',
+      B: '目利きのパートナー派。家族の安心も視野に入れた長期投資が得意。慎重に見えて、決める時は迷わない。',
+      C: '目利きの情報通。仲間からの情報を取り入れつつ、最終判断は自分で下す。チームに恵まれて勝つ人。',
+      D: '目利きの忍者型。短時間でチャンスを見抜き、迷わず入って、迷わず利確する。'
+    },
+    oneline: 'その一皿、今日のあなたの正解。'
+  }
+};
+
+let state = { type: null, flavor: null };
+
+const chat = document.getElementById('chat');
+const answers = document.getElementById('answers');
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function addBubble(text, who) {
+  const div = document.createElement('div');
+  div.className = 'bubble ' + who;
+  div.textContent = text;
+  chat.appendChild(div);
+  scrollChat();
+  return div;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chat.appendChild(div);
+  scrollChat();
+  return div;
+}
+
+function scrollChat() {
+  requestAnimationFrame(() => {
+    chat.scrollTop = chat.scrollHeight;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+}
+
+function clearAnswers() {
+  answers.innerHTML = '';
+}
+
+function showOptions(options) {
+  clearAnswers();
+  options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (opt.start ? ' start' : '');
+    btn.textContent = opt.label;
+    btn.style.animationDelay = (i * 0.05) + 's';
+    btn.onclick = () => handleAnswer(opt);
+    answers.appendChild(btn);
+  });
+}
+
+async function showQuestion(key) {
+  const q = questions[key];
+  if (!q) return;
+  clearAnswers();
+
+  const lines = q.text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const t = showTyping();
+    await sleep(i === 0 ? 700 : 500);
+    t.remove();
+    addBubble(lines[i], 'bot');
+    if (i < lines.length - 1) await sleep(300);
+  }
+  await sleep(250);
+  showOptions(q.options);
+}
+
+function handleAnswer(opt) {
+  if (!opt.start) {
+    addBubble(opt.label, 'user');
+  }
+  if (opt.type) state.type = opt.type;
+  if (opt.flavor) state.flavor = opt.flavor;
+  clearAnswers();
+
+  if (opt.next === 'result') {
+    showResult();
+  } else {
+    showQuestion(opt.next);
+  }
+}
+
+async function showResult() {
+  const t = showTyping();
+  await sleep(1000);
+  t.remove();
+
+  const typeData = types[state.type];
+  const flavor = typeData.flavors[state.flavor];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'result';
+  wrap.innerHTML = `
+    <div class="result-card">
+      <div class="result-label-top">あなたの投資家タイプ</div>
+      <div class="result-type-name">${escapeHtml(typeData.name).replace(/\n/g, '<br>')}</div>
+      <div class="result-divider"></div>
+
+      <div class="result-section">
+        <div class="result-label">本質</div>
+        <div class="result-essence">${escapeHtml(typeData.essence)}</div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-label">今日のあなた</div>
+        <div class="result-flavor">${escapeHtml(flavor)}</div>
+      </div>
+
+      <div class="result-oneline-marks">― ・ ―</div>
+      <div class="result-oneline">${escapeHtml(typeData.oneline)}</div>
+
+      <div class="result-hashtags">#投資家タイプ診断　#AkamiStudio</div>
+
+      <div class="actions">
+        <button class="btn-restart" onclick="restart()">もう一度診断する</button>
+      </div>
+    </div>
+  `;
+  chat.appendChild(wrap);
+  scrollChat();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function restart() {
+  chat.innerHTML = '';
+  state = { type: null, flavor: null };
+  showQuestion('intro');
+}
+
+showQuestion('intro');
+</script>
+</body>
+</html>
