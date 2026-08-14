@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>投資家タイプ診断 | Akami Studio</title>
-<meta name="description" content="食事のふるまいで分かる、あなたの投資家タイプ。3問・1分。Akami Studioが贈る、おみくじ感覚の投資家診断。">
+<meta name="description" content="食事のふるまいで分かる、あなたの投資家タイプ。5問・90秒。Akami Studioが贈る、おみくじ感覚の投資家診断。">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akami Studio">
 <meta property="og:title" content="投資家タイプ診断 | Akami Studio">
-<meta property="og:description" content="食事のふるまいで分かる、あなたの投資家タイプ。3問・1分。おみくじ感覚で。">
+<meta property="og:description" content="食事のふるまいで分かる、あなたの投資家タイプ。5問・90秒。おみくじ感覚で。">
 <meta property="og:url" content="https://akami-s.github.io/investor-type/">
 <meta property="og:image" content="https://akami-s.github.io/investor-type/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="投資家タイプ診断 | Akami Studio">
-<meta name="twitter:description" content="食事のふるまいで分かる、あなたの投資家タイプ。3問・1分。おみくじ感覚で。">
+<meta name="twitter:description" content="食事のふるまいで分かる、あなたの投資家タイプ。5問・90秒。おみくじ感覚で。">
 <meta name="twitter:image" content="https://akami-s.github.io/investor-type/ogp.png">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -101,6 +101,15 @@ header .brand {
   color: #fff;
   border-bottom-right-radius: 5px;
   align-self: flex-end;
+}
+
+.scene-tag {
+  align-self: center;
+  font-size: 10px;
+  color: #8c6f4a;
+  letter-spacing: 0.3em;
+  margin: 14px 0 8px;
+  animation: fadeIn 0.45s ease;
 }
 
 @keyframes fadeIn {
@@ -195,6 +204,64 @@ header .brand {
   border-color: #6e1f1f;
 }
 
+/* おみくじ箱 */
+.omikuji-wrap {
+  align-self: center;
+  margin: 18px 0 10px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.omikuji-box {
+  display: inline-block;
+  width: 74px;
+  height: 108px;
+  background: linear-gradient(160deg, #a03232, #7a1f1f);
+  border-radius: 10px 10px 14px 14px;
+  border: 2px solid #5e1717;
+  box-shadow: 0 6px 18px rgba(90, 20, 20, 0.35), inset 0 2px 0 rgba(255,255,255,0.15);
+  position: relative;
+  color: #f7ecd8;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  writing-mode: vertical-rl;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omikuji-box::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #5e1717;
+  border-radius: 4px 4px 0 0;
+}
+
+.omikuji-box.shaking {
+  animation: shake 0.32s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+
+.omikuji-caption {
+  font-size: 11px;
+  color: #8c6f4a;
+  margin-top: 10px;
+  letter-spacing: 0.15em;
+}
+
 /* Result */
 .result {
   padding: 8px 4px 24px;
@@ -208,6 +275,55 @@ header .brand {
   padding: 26px 22px;
   border: 1px solid #e8e0cc;
   box-shadow: 0 4px 16px rgba(40, 20, 10, 0.04);
+}
+
+.result-card.card-second {
+  background: #fdfaf2;
+}
+
+.scroll-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #8c6f4a;
+  letter-spacing: 0.2em;
+  margin: 14px 0 10px;
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.fortune-tag {
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 7px 22px 9px;
+  border: 1.5px solid #8a2828;
+  border-radius: 4px;
+  text-align: center;
+  background: #fdf6f0;
+}
+
+.fortune-tag .fortune-label {
+  font-size: 9px;
+  color: #8c6f4a;
+  letter-spacing: 0.3em;
+}
+
+.fortune-tag .fortune-name {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #8a2828;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+}
+
+.fortune-tag .fortune-note {
+  font-size: 11px;
+  color: #6f5b3e;
+  margin-top: 2px;
 }
 
 .result-label-top {
@@ -253,6 +369,27 @@ header .brand {
   line-height: 1.7;
 }
 
+.purpose-box {
+  background: #fdf6f6;
+  border: 1.5px solid #8a2828;
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+}
+
+.purpose-box .purpose-name {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #8a2828;
+  margin-bottom: 6px;
+}
+
+.purpose-box .purpose-text {
+  font-size: 13.5px;
+  color: #2a2520;
+  line-height: 1.75;
+}
+
 .result-flavor {
   background: #faf3e3;
   border-left: 3px solid #8a2828;
@@ -261,6 +398,48 @@ header .brand {
   font-size: 14px;
   color: #2a2520;
   line-height: 1.7;
+}
+
+.mise-box {
+  background: #f7f3e8;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.mise-box .mise-name {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2a2520;
+}
+
+.mise-box .mise-lynch {
+  display: inline-block;
+  font-size: 10.5px;
+  color: #fff;
+  background: #8a2828;
+  border-radius: 20px;
+  padding: 1px 10px 2px;
+  margin-left: 8px;
+  vertical-align: 2px;
+  letter-spacing: 0.08em;
+}
+
+.mise-box .mise-text {
+  font-size: 13.5px;
+  color: #4a4030;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+.itte-box {
+  font-size: 14px;
+  color: #2a2520;
+  line-height: 1.7;
+  padding: 12px 16px;
+  border: 1px dashed #c9b98f;
+  border-radius: 10px;
+  background: #fffdf7;
 }
 
 .result-oneline {
@@ -312,6 +491,25 @@ header .brand {
   color: #8a2828;
 }
 
+.btn-redraw {
+  background: #8a2828;
+  border: 1.5px solid #8a2828;
+  color: #fff;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.btn-redraw:hover {
+  background: #6e1f1f;
+  border-color: #6e1f1f;
+}
+
 footer {
   text-align: center;
   padding: 16px;
@@ -345,269 +543,517 @@ footer a {
 </div>
 
 <script>
-const questions = {
-  intro: {
-    text: 'ようこそ。\n食事のシーンを思い浮かべながら、3つの質問に直感で答えてください。あなたの投資家タイプを診断します。',
+/* ===== DATA-START ===== */
+
+// 配点キー
+// メイン7軸: 欲 執 承 優 根 好 目 / サブ軸: 攻 守 流 定 掘 喜(一喜一憂) 家(家めし)
+const MAIN_AXES = ['欲', '執', '承', '優', '根', '好', '目'];
+
+const questions = [
+  {
+    scene: '一、店選び',
+    text: '金曜の夜7時。\n今日は外食すると決めている。店はどう決める？',
     options: [
-      { label: '診断を始める', next: 'q1', start: true }
+      { label: '口コミアプリで評判を調べ始める。気づけば30分経っている', pts: { 優: 2, 守: 1, 定: 1 } },
+      { label: 'いつもの店に直行する。あの味は裏切らない', pts: { 執: 1, 家: 1, 守: 2, 定: 2 } },
+      { label: '前から目をつけていた店に、今日こそ行く', pts: { 目: 1, 攻: 1, 掘: 2 } },
+      { label: 'SNSで今日話題になっていた店へ。行列でも並ぶ', pts: { 承: 1, 好: 1, 攻: 1, 流: 2 } }
     ]
   },
-  q1: {
-    text: '食事のシーンで、自分らしさが一番出るのはどこ？',
+  {
+    scene: '二、注文',
+    text: '席についてメニューを開いた。\n注文はどう決める？',
     options: [
-      { label: '食べている最中（量・選び方）', next: 'q2_a' },
-      { label: '注文・メニューを決める時', next: 'q2_b' },
-      { label: '食べ終えた後・人に話す時', next: 'q2_c' }
+      { label: '開いて10秒で「これ」と即決', pts: { 目: 2, 攻: 1 } },
+      { label: '決めきれず、結局あれもこれも頼んでしまう', pts: { 欲: 2, 優: 1, 攻: 1 } },
+      { label: '「人気No.1」と書かれたものにする。間違いないから', pts: { 優: 1, 守: 1, 定: 2 } },
+      { label: '「なんとなく今日は赤いものの気分」。理由はないが確信はある', pts: { 根: 2, 攻: 1 } }
     ]
   },
-  q2_a: {
-    text: '目の前に大好物が並びました。あなたは？',
+  {
+    scene: '三、食事中',
+    text: '食事中。隣のテーブルに運ばれてきた皿が、すごく美味しそうに見える。',
     options: [
-      { label: '全部食べたくて止まらない', type: 1, next: 'q3' },
-      { label: '一通り見渡して、これだ、と一皿決める', type: 7, next: 'q3' },
-      { label: 'どれから食べようかとワクワクして次々試す', type: 6, next: 'q3' }
+      { label: '自分も追加で頼む。食べたいものは食べる', pts: { 欲: 2, 攻: 1, 喜: 1 } },
+      { label: '自分の皿に集中する。これを選んだのは自分だ', pts: { 目: 1, 守: 1 } },
+      { label: '少し後悔して、自分の皿が急に色あせて見える', pts: { 優: 1, 執: 1, 喜: 2 } },
+      { label: '「次はあれを頼もう」と、楽しみがひとつ増える', pts: { 好: 2 } }
     ]
   },
-  q2_b: {
-    text: 'メニューを開いて、何を頼むか決める時は？',
+  {
+    scene: '四、事件',
+    text: '事件発生。\n頼んだ看板メニューが、正直イマイチだった。',
     options: [
-      { label: '口コミを延々読んで結局決められない', type: 4, next: 'q3' },
-      { label: '今日は水星逆行だから麺類は避けよう、と判断する', type: 5, next: 'q3' },
-      { label: 'メニューを見た瞬間に「これ」と決まって迷わない', type: 7, next: 'q3' }
+      { label: '頼んだ以上は完食する。残すのはもったいない', pts: { 執: 2, 家: 1, 守: 1 } },
+      { label: '早々に見切りをつけて、別の一品を頼み直す', pts: { 目: 2, 攻: 1 } },
+      { label: '「今日は厄日かも」と思い、デザートで運気を立て直す', pts: { 根: 2, 喜: 1 } },
+      { label: '「イマイチだった」とSNS投稿の下書きを始める', pts: { 承: 2, 喜: 1, 流: 1 } }
     ]
   },
-  q2_c: {
-    text: '食事を終えました。次の行動は？',
+  {
+    scene: '五、会計後',
+    text: '会計を終えて、帰り道。\n頭に浮かんでいるのは？',
     options: [
-      { label: '微妙だったけど「払ったし」と完食、ちょっとお腹が痛い', type: 2, next: 'q3' },
-      { label: '食べ終わってすぐ、SNSに「〇〇産の絶品で〜」と詳しい解説付きで投稿する', type: 3, next: 'q3' },
-      { label: '「美味しかった、次は〇〇行こう」とすぐ次の食事が楽しみになる', type: 6, next: 'q3' }
-    ]
-  },
-  q3: {
-    text: '最後に。一緒に食べるなら、どんなスタイル？',
-    options: [
-      { label: '一人で黙々と', flavor: 'A', next: 'result' },
-      { label: '家族や恋人とじっくり', flavor: 'B', next: 'result' },
-      { label: '仲間とワイワイ', flavor: 'C', next: 'result' },
-      { label: '移動中にサッと', flavor: 'D', next: 'result' }
+      { label: '「今日の店、投稿したら伸びそう」', pts: { 承: 2, 流: 1 } },
+      { label: '「値段の割に良かったか」をつい採点してしまう', pts: { 守: 1, 掘: 2 } },
+      { label: '「来週はあの店に行こう」と次の楽しみを考えている', pts: { 好: 2, 攻: 1 } },
+      { label: '「家で作れば500円で済んだな」とふと思う', pts: { 家: 2, 守: 2 } }
     ]
   }
-};
+];
 
 const types = {
-  1: {
+  欲: {
     name: '食べ放題でお腹を壊すタイプ',
     essence: '欲が止まらず、利益が出ても売り時を逃す。気づいたら口座（お腹）が痛い。',
-    flavors: {
-      A: '孤独なフードファイター。誰にも止められず、ポジションの皿が積み上がっていく。気づけば一人で食べきれない量を抱えている。',
-      B: '家族の前ではセーブするふりをして、見えないところでこっそりおかわり。お小遣いの範囲を超えても止まらない。',
-      C: 'SNSや飲み会の盛り上がりに乗って、勢いでオーバーポジション。仲間と一緒だと胃袋（リスク許容度）が膨らむ。',
-      D: 'コンビニをハシゴするように銘柄を次々買う。少しずつのつもりが積み重なって、気づけば手数料負け。'
-    },
+    today: [
+      'バイキングの皿を三枚持って歩いている日。ポジションも同じ持ち方をしていないか。',
+      '「少しずつなら大丈夫」が積み重なる日。合計金額は見ないふりをしている。',
+      '場の盛り上がりで胃袋（リスク許容度）が膨らむ日。周りのペースに合わせた注文は事故のもと。'
+    ],
+    itte: [
+      '保有銘柄ごとに「いくらになったら売るか」を1つずつ書き出す。埋まらない銘柄が、買いすぎのサイン。',
+      '「買う前に24時間置く」ルールを今日から始める。今夜は証券アプリを開かない。',
+      '先月の取引回数を数えてみる。思ったより多かったら、来月は半分を目標に。'
+    ],
     oneline: '満腹サインは、もう来てる。'
   },
-  2: {
+  執: {
     name: 'ダメになったシャインマスカットを\n捨てられないタイプ',
     essence: '現実を認めたくない、損切りできない。腐っても「まだイケる」と言い張る。',
-    flavors: {
-      A: '冷蔵庫の奥のシャインマスカットを一人で見つめるタイプ。誰にも相談しないから、塩漬け銘柄が静かに増えていく。',
-      B: '「これ捨てたら？」と言われても「まだ食べる」と意地を張る。家族には理解されないが、捨てるタイミングだけは決して来ない。',
-      C: '仲間には「大丈夫、戻るから」と笑顔で見せるが、内心は諦めている。同じ塩漬け仲間が周りに集まりやすい。',
-      D: 'いつもはサッと損切りできるはずなのに、なぜかこの一銘柄だけ握り続けている。理由は自分でも分からない。'
-    },
+    today: [
+      '冷蔵庫の奥と目が合う日。見なかったことにする技術だけが上達していく。',
+      '「まだ食べられる」が口癖になる日。賞味期限は気持ちでは延びない。',
+      '笑顔で「戻るから」と言いながら、内心では諦めている日。'
+    ],
+    itte: [
+      '含み損ワースト1銘柄の名前を紙に書き、「いつ・いくらで売るか」を横に書き足す。',
+      '「今この銘柄を持っていなかったら、今日あらためて買うか？」と自問する。Noなら、それが答え。',
+      '損切りラインを数字で決めて（例：−10%）、今夜のうちに逆指値を入れておく。'
+    ],
     oneline: '腐る前に、皿を下げる勇気を。'
   },
-  3: {
+  承: {
     name: '食べてもいないのに\nグルメぶるタイプ',
     essence: '承認欲求が強く、含み益を自慢する。確定する前から勝者気取り。',
-    flavors: {
-      A: '一人の時間に、想定外のリアクションを密かに練習しているタイプ。誰かに聞かれることを夢見て、含み益を心の中で語っている。',
-      B: '家族の前で「俺、〇〇株で当てた」と語るが、含み益のうちに語るので、確定益にたどり着かないことが多い。',
-      C: '飲み会で投資自慢が止まらない。実態は含み益で、損が出始めると話題をスルッと変える。',
-      D: '電車の中で利確報告だけ即ツイート。損切りツイートは絶対にしない、編集された人生を歩んでいる。'
-    },
+    today: [
+      '利確報告の下書きだけが増えていく日。投稿ボタンは含み益を確定してくれない。',
+      '話を少し盛りたくなる日。皿が届く前に味の感想を言いそうになっている。',
+      '他人の「いいね」が今日の味付けになっている日。自分の舌の感想はどこへ。'
+    ],
+    itte: [
+      '今週の売買を、SNSに書く前に取引ノートへ書く。ノートが先、投稿は後。',
+      '含み益と確定益を分けて集計してみる。人に話していいのは、確定した方だけ。',
+      '投資の話をしたくなったら、金額を伏せて「判断の理由」だけ話してみる。'
+    ],
     oneline: 'その皿、まだ空っぽかも。'
   },
-  4: {
+  優: {
     name: '口コミを読み続けるタイプ',
     essence: '決断力に欠け、悩んでいるうちにチャンスが過ぎていく。',
-    flavors: {
-      A: '一人で☆4.2と☆4.3を見比べ続けて、結局その日は何も食べずに帰るタイプ。情報収集が目的化している。',
-      B: '「どこ行く？」「そっちが決めて」を投資でもやっている。判断を周りに丸投げしがち。',
-      C: 'みんなが食べ始めてからようやく動く。出遅れて、一番美味しいところは終わっている。',
-      D: '電車の中で口コミを読み続けて、降りる駅を過ぎても決まらない。チャンスもそのまま通過している。'
-    },
+    today: [
+      '☆4.2と☆4.3を見比べて日が暮れる日。情報収集が目的化している。',
+      '「そっちが決めて」と言いたくなる日。判断の丸投げでは満腹にならない。',
+      'みんなが食べ始めてから箸を取る日。一番おいしいところは終わりがち。'
+    ],
+    itte: [
+      '気になっている銘柄を3つまでに絞り、今夜30分だけ調べて1つ選ぶ。タイマー必須。',
+      '「買わない」も立派な決断。今日は理由付きの見送りを1件決める。',
+      '情報源を2つまでに絞る。3つ目を開きそうになったら、そっと閉じる。'
+    ],
     oneline: 'そろそろメニューを閉じる時間。'
   },
-  5: {
+  根: {
     name: '血液型で料理を選ぶタイプ',
     essence: '根拠が完全にズレている。チャートや占いなど、本質と関係ない情報で動く。',
-    flavors: {
-      A: '一人で星座占いを見ながら銘柄を決めるタイプ。本人は確信しているが、根拠を聞かれると説明できない。',
-      B: '「今日はラッキーカラーが赤だから」とパートナーに語るが、家族は静かに首をかしげている。',
-      C: '仲間内でも独特の理論を披露するが、当たった時だけ声が大きくなり、外した時は黙る。',
-      D: '移動中に占いアプリを見て即決。スピードはあるが、判断軸自体が現実と接続していない。'
-    },
+    today: [
+      'ラッキーカラーで注文が決まる日。当たっても外れても、学びが残らない。',
+      '独自理論が冴えている（気がする）日。根拠を聞かれたら黙る予定。',
+      '直感が絶好調の日。ただしその直感、昨日の占いの受け売りかもしれない。'
+    ],
+    itte: [
+      '保有銘柄の「買った理由」を一行ずつ書き出す。事業の話になっていなければ、要見直し。',
+      '次に買う前に、その会社が「何で稼いでいるか」を30秒で説明できるか試す。',
+      'チャート以外の判断材料を1つだけ足す。決算資料の最初の1ページで十分。'
+    ],
     oneline: '味は、星座では決まらない。'
   },
-  6: {
+  好: {
     name: '楽しみながら何でも食べるタイプ',
     essence: '明るく好奇心旺盛。投資をプロセスごと楽しめる稀有なタイプ。',
-    flavors: {
-      A: '一人ご飯も新しいお店の開拓も楽しめる。投資もコツコツ続けて、いつの間にか実力をつけている。',
-      B: '家族と一緒に色々試す中で、投資の視野も広がっていく。長期で資産を育てるのに向いている。',
-      C: '飲み会で得た情報を自分なりに咀嚼して投資判断につなげる。社交性がそのまま利益に変わる稀有なタイプ。',
-      D: '移動の合間に新しいお店を発見するように、市場の小さな変化に気づける。フットワークが武器。'
-    },
+    today: [
+      '新しい皿が全部おいしそうに見える日。その好奇心は複利で効いてくる。',
+      '食べ歩きの発見がそのまま投資のヒントになる日。メモを忘れずに。',
+      '一人ご飯も宴会も楽しめる日。その機嫌の良さが最大の武器。'
+    ],
+    itte: [
+      '今日気になった会社を1つウォッチリストに入れて、1週間だけ観察してみる。',
+      '投資日記を一行だけ書く。「今日面白かったこと」だけでいい。',
+      '新しく買うときは、いつもの半分の金額で試してみる。'
+    ],
     oneline: '今日も、いただきます。'
   },
-  7: {
+  目: {
     name: '美味しい一皿を\n迷わず注文するタイプ',
     essence: '目利きで決断力がある。投資で勝てる人の典型。',
-    flavors: {
-      A: '目利きの一匹狼。情報を集めたら誰にも相談せず判断を下す、それが当たる稀有なタイプ。',
-      B: '目利きのパートナー派。家族の安心も視野に入れた長期投資が得意。慎重に見えて、決める時は迷わない。',
-      C: '目利きの情報通。仲間からの情報を取り入れつつ、最終判断は自分で下す。チームに恵まれて勝つ人。',
-      D: '目利きの忍者型。短時間でチャンスを見抜き、迷わず入って、迷わず利確する。'
-    },
+    today: [
+      '開店前から狙いが定まっている日。迷いのなさが冴えている。',
+      '人の噂より自分の舌を信じられる日。最終判断は今日も自分で。',
+      '引き際まで美しい日。頼みすぎず、残さず、静かに勝つ。'
+    ],
+    itte: [
+      '自分の売買ルールを1行で書き出して、今週それを破らなかったか確認する。',
+      '直近の勝ちトレードの理由を言語化しておく。再現できてこその目利き。',
+      '良い銘柄の利確を急いでいないか振り返る。保有期間をひとつ伸ばしてみる。'
+    ],
     oneline: 'その一皿、今日のあなたの正解。'
   }
 };
 
-let state = { type: null, flavor: null };
+const purposes = {
+  gekikara: {
+    name: '激辛チャレンジ型',
+    text: 'あなたが投資に求めているのは、資産よりも刺激かもしれない。売り買いの一喜一憂そのものが、ごちそうになっている。それ自体は悪くない。ただし、生活費と同じ皿に激辛を盛らないこと。「刺激用の枠」を切り分けてしまえば、それは立派な趣味になる。'
+  },
+  ichiju: {
+    name: '一汁三菜型',
+    text: 'あなたが求めているのは、派手な一皿より、ゆっくり整う食卓。毎日の積み重ねで体（資産）を作るタイプ。積立と長期保有が一番性に合っている。他人のスリルにつられて、無理に激辛へ手を伸ばす必要はない。'
+  },
+  iemeshi: {
+    name: '家めし型',
+    text: 'もしかすると、あなたは今の食卓で、すでに満ちている。無理に外食（投資）を増やさなくても、幸せの総量はあまり変わらないかもしれない。投資は義務ではない。始めるなら、「何のために食べるのか」が一言で言えるようになってからで十分間に合う。'
+  }
+};
 
-const chat = document.getElementById('chat');
-const answers = document.getElementById('answers');
+const lynchMap = {
+  '流攻': { mise: '行列のできる新店', lynch: '急成長株', text: '勢いのある成長企業と好相性。行列に並ぶ価値はあるが、ブームが去った後の閑古鳥まで想定しておくと強い。' },
+  '流守': { mise: '夏だけ大繁盛する海の家', lynch: '市況関連株', text: '季節（景気）がすべての店。波が来ている時は最高、引けば閑散。入る時期と出る時期が味の九割。' },
+  '定攻': { mise: '誰もが知る有名店', lynch: '優良株', text: '大きくて安心、味は常に水準以上。大化けはしないが、大外しもしない。攻めの姿勢で通えば十分おいしい。' },
+  '定守': { mise: '老舗の定食屋', lynch: '安定成長株', text: '派手さはないが、毎年少しずつ味が良くなる店。長く通う人ほど得をする。あなたの食べ方に一番合う。' },
+  '掘攻': { mise: '復活した名店', lynch: '業績回復株', text: '一度傾いたが、新しい店主で味が戻った店。世間の評価が追いつく前に席を取れれば大勝ち。' },
+  '掘守': { mise: '地味な構えだが蔵に名酒が眠る店', lynch: '資産株', text: '外観で素通りされがちだが、蔵（資産）の中身は一級品。気づいた人だけが静かに得をする。' }
+};
 
-function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+const fortunes = [
+  { name: '大吉', weight: 20, note: '今日の膳、揃いました。' },
+  { name: '中吉', weight: 25, note: '良い皿から、順にどうぞ。' },
+  { name: '吉',   weight: 25, note: '悪くない味。おかわりは慎重に。' },
+  { name: '小吉', weight: 20, note: '小鉢ひとつぶんの幸運。' },
+  { name: '末吉', weight: 10, note: 'まだ仕込み中。焦らず待て。' }
+];
 
-function addBubble(text, who) {
-  const div = document.createElement('div');
-  div.className = 'bubble ' + who;
-  div.textContent = text;
-  chat.appendChild(div);
-  scrollChat();
-  return div;
+/* ===== LOGIC-START ===== */
+
+function addScores(scores, pts) {
+  for (const k in pts) scores[k] = (scores[k] || 0) + pts[k];
 }
 
-function showTyping() {
-  const div = document.createElement('div');
-  div.className = 'typing';
-  div.innerHTML = '<span></span><span></span><span></span>';
-  chat.appendChild(div);
-  scrollChat();
-  return div;
+// メインタイプ判定：最高得点。同点は乱数（好・目は重み2倍）
+function computeType(scores, rand) {
+  const best = Math.max(...MAIN_AXES.map(a => scores[a] || 0));
+  const winners = MAIN_AXES.filter(a => (scores[a] || 0) === best);
+  if (winners.length === 1) return winners[0];
+  const weights = winners.map(a => (a === '好' || a === '目') ? 2 : 1);
+  const total = weights.reduce((x, y) => x + y, 0);
+  let r = rand() * total;
+  for (let i = 0; i < winners.length; i++) {
+    if (r < weights[i]) return winners[i];
+    r -= weights[i];
+  }
+  return winners[winners.length - 1];
 }
 
-function scrollChat() {
-  requestAnimationFrame(() => {
-    chat.scrollTop = chat.scrollHeight;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  });
+// 目的タイプ：家めし>=3 → 家めし型 / 一喜一憂>=3 → 激辛 / それ以外 → 一汁三菜
+function computePurpose(scores) {
+  if ((scores['家'] || 0) >= 3) return 'iemeshi';
+  if ((scores['喜'] || 0) >= 3) return 'gekikara';
+  return 'ichiju';
 }
 
-function clearAnswers() {
-  answers.innerHTML = '';
+// リンチ分類：新規性の最多（同点は 定>掘>流）×（攻め>=守り ? 攻 : 守）
+function computeLynch(scores) {
+  const order = ['定', '掘', '流'];
+  let nov = '定', bestN = -1;
+  for (const k of order) {
+    if ((scores[k] || 0) > bestN) { bestN = scores[k] || 0; nov = k; }
+  }
+  const stance = (scores['攻'] || 0) >= (scores['守'] || 0) ? '攻' : '守';
+  return nov + stance;
 }
 
-function showOptions(options) {
-  clearAnswers();
-  options.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'option' + (opt.start ? ' start' : '');
-    btn.textContent = opt.label;
-    btn.style.animationDelay = (i * 0.05) + 's';
-    btn.onclick = () => handleAnswer(opt);
-    answers.appendChild(btn);
-  });
+function drawFortune(rand) {
+  const total = fortunes.reduce((s, f) => s + f.weight, 0);
+  let r = rand() * total;
+  for (const f of fortunes) {
+    if (r < f.weight) return f;
+    r -= f.weight;
+  }
+  return fortunes[fortunes.length - 1];
 }
 
-async function showQuestion(key) {
-  const q = questions[key];
-  if (!q) return;
-  clearAnswers();
+function pick(arr, rand) {
+  return arr[Math.floor(rand() * arr.length)];
+}
 
-  const lines = q.text.split('\n');
-  for (let i = 0; i < lines.length; i++) {
+// 回答配列（各問の選択肢index）から結果一式を組み立てる
+function computeResult(answerIdx, rand) {
+  const scores = {};
+  answerIdx.forEach((oi, qi) => addScores(scores, questions[qi].options[oi].pts));
+  const typeKey = computeType(scores, rand);
+  return {
+    scores: scores,
+    typeKey: typeKey,
+    type: types[typeKey],
+    purpose: purposes[computePurpose(scores)],
+    lynch: lynchMap[computeLynch(scores)],
+    fortune: drawFortune(rand),
+    today: pick(types[typeKey].today, rand),
+    itte: pick(types[typeKey].itte, rand)
+  };
+}
+
+/* ===== LOGIC-END ===== */
+
+/* ===== UI ===== */
+
+if (typeof document !== 'undefined') {
+
+  const chat = document.getElementById('chat');
+  const answers = document.getElementById('answers');
+
+  let state = { qIndex: 0, answerIdx: [], typeKey: null };
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function addBubble(text, who) {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + who;
+    div.textContent = text;
+    chat.appendChild(div);
+    scrollChat();
+    return div;
+  }
+
+  function addSceneTag(text) {
+    const div = document.createElement('div');
+    div.className = 'scene-tag';
+    div.textContent = text;
+    chat.appendChild(div);
+    scrollChat();
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    chat.appendChild(div);
+    scrollChat();
+    return div;
+  }
+
+  function scrollChat() {
+    requestAnimationFrame(() => {
+      // レイアウト確定後にもう1フレーム待ってからスクロール（パネル出現直後の高さ変化に追従）
+      requestAnimationFrame(() => {
+        chat.scrollTop = chat.scrollHeight;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function clearAnswers() {
+    answers.innerHTML = '';
+  }
+
+  function showButtons(list) {
+    clearAnswers();
+    list.forEach((b, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option' + (b.start ? ' start' : '');
+      btn.textContent = b.label;
+      btn.style.animationDelay = (i * 0.05) + 's';
+      btn.onclick = b.onclick;
+      answers.appendChild(btn);
+    });
+    // 選択肢パネルの高さ分、直前の質問が隠れるため再スクロール
+    scrollChat();
+  }
+
+  async function showIntro() {
+    clearAnswers();
+    const lines = [
+      'ようこそ。',
+      '今夜、あなたはこれから外食に出かけます。店選びから会計まで、5つの場面で「いつもの自分」ならどうするかを選んでください。',
+      '最後におみくじを引いて、あなたの投資家タイプを占います。'
+    ];
+    for (let i = 0; i < lines.length; i++) {
+      const t = showTyping();
+      await sleep(i === 0 ? 700 : 500);
+      t.remove();
+      addBubble(lines[i], 'bot');
+      if (i < lines.length - 1) await sleep(300);
+    }
+    await sleep(250);
+    showButtons([{ label: '出かける', start: true, onclick: () => showQuestion(0) }]);
+  }
+
+  async function showQuestion(qi) {
+    state.qIndex = qi;
+    const q = questions[qi];
+    clearAnswers();
+    addSceneTag(q.scene);
+    const lines = q.text.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const t = showTyping();
+      await sleep(i === 0 ? 650 : 450);
+      t.remove();
+      addBubble(lines[i], 'bot');
+      if (i < lines.length - 1) await sleep(250);
+    }
+    await sleep(250);
+    showButtons(q.options.map((opt, oi) => ({
+      label: opt.label,
+      onclick: () => handleAnswer(qi, oi)
+    })));
+  }
+
+  function handleAnswer(qi, oi) {
+    addBubble(questions[qi].options[oi].label, 'user');
+    state.answerIdx[qi] = oi;
+    clearAnswers();
+    if (qi < questions.length - 1) {
+      showQuestion(qi + 1);
+    } else {
+      showOmikujiPrompt();
+    }
+  }
+
+  async function showOmikujiPrompt() {
     const t = showTyping();
-    await sleep(i === 0 ? 700 : 500);
+    await sleep(800);
     t.remove();
-    addBubble(lines[i], 'bot');
-    if (i < lines.length - 1) await sleep(300);
+    addBubble('ごちそうさまでした。\nそれでは最後に、今日の運勢を引きましょう。', 'bot');
+    await sleep(300);
+    showButtons([{ label: 'おみくじを引く', start: true, onclick: () => drawOmikuji(false) }]);
   }
-  await sleep(250);
-  showOptions(q.options);
-}
 
-function handleAnswer(opt) {
-  if (!opt.start) {
-    addBubble(opt.label, 'user');
+  async function drawOmikuji(isRedraw) {
+    clearAnswers();
+    if (isRedraw) {
+      addBubble('もう一度、今日の運勢を引き直します。', 'bot');
+      await sleep(300);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'omikuji-wrap';
+    wrap.innerHTML = '<div class="omikuji-box shaking">御神籤</div><div class="omikuji-caption">運勢を引いています…</div>';
+    chat.appendChild(wrap);
+    scrollChat();
+    await sleep(1600);
+    wrap.remove();
+    showResult(isRedraw);
   }
-  if (opt.type) state.type = opt.type;
-  if (opt.flavor) state.flavor = opt.flavor;
-  clearAnswers();
 
-  if (opt.next === 'result') {
-    showResult();
-  } else {
-    showQuestion(opt.next);
-  }
-}
+  function showResult(isRedraw) {
+    const r = computeResult(state.answerIdx, Math.random);
+    // 引き直しでもタイプは固定（同点乱数の揺れを防ぐ）
+    if (isRedraw && state.typeKey) {
+      r.typeKey = state.typeKey;
+      r.type = types[state.typeKey];
+      r.today = pick(types[state.typeKey].today, Math.random);
+      r.itte = pick(types[state.typeKey].itte, Math.random);
+    }
+    state.typeKey = r.typeKey;
 
-async function showResult() {
-  const t = showTyping();
-  await sleep(1000);
-  t.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'result';
+    wrap.innerHTML = `
+      <div class="result-card">
+        <div class="fortune-tag">
+          <div class="fortune-label">今日の運勢</div>
+          <div class="fortune-name">${escapeHtml(r.fortune.name)}</div>
+          <div class="fortune-note">${escapeHtml(r.fortune.note)}</div>
+        </div>
 
-  const typeData = types[state.type];
-  const flavor = typeData.flavors[state.flavor];
+        <div class="result-label-top">あなたの投資家タイプ</div>
+        <div class="result-type-name">${escapeHtml(r.type.name).replace(/\n/g, '<br>')}</div>
+        <div class="result-divider"></div>
 
-  const wrap = document.createElement('div');
-  wrap.className = 'result';
-  wrap.innerHTML = `
-    <div class="result-card">
-      <div class="result-label-top">あなたの投資家タイプ</div>
-      <div class="result-type-name">${escapeHtml(typeData.name).replace(/\n/g, '<br>')}</div>
-      <div class="result-divider"></div>
+        <div class="result-section">
+          <div class="result-label">本質</div>
+          <div class="result-essence">${escapeHtml(r.type.essence)}</div>
+        </div>
 
-      <div class="result-section">
-        <div class="result-label">本質</div>
-        <div class="result-essence">${escapeHtml(typeData.essence)}</div>
+        <div class="result-section">
+          <div class="result-label">今日のあなた</div>
+          <div class="result-flavor">${escapeHtml(r.today)}</div>
+        </div>
+
+        <div class="result-oneline-marks">― ・ ―</div>
+        <div class="result-oneline">${escapeHtml(r.type.oneline)}</div>
+
+        <div class="result-hashtags">#投資家タイプ診断　#AkamiStudio</div>
       </div>
 
-      <div class="result-section">
-        <div class="result-label">今日のあなた</div>
-        <div class="result-flavor">${escapeHtml(flavor)}</div>
+      <div class="scroll-hint">おみくじの解説へ ▼</div>
+
+      <div class="result-card card-second">
+        <div class="result-label-top">おみくじの解説</div>
+
+        <div class="result-section">
+          <div class="result-label">あなたが投資に求めているもの</div>
+          <div class="purpose-box">
+            <div class="purpose-name">${escapeHtml(r.purpose.name)}</div>
+            <div class="purpose-text">${escapeHtml(r.purpose.text)}</div>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-label">今日の一手</div>
+          <div class="itte-box">${escapeHtml(r.itte)}</div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-label">あなたに合う店</div>
+          <div class="mise-box">
+            <span class="mise-name">${escapeHtml(r.lynch.mise)}</span><span class="mise-lynch">${escapeHtml(r.lynch.lynch)}</span>
+            <div class="mise-text">${escapeHtml(r.lynch.text)}</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-redraw" id="btn-redraw">おみくじだけ引き直す</button>
+          <button class="btn-restart" id="btn-restart">最初から診断し直す</button>
+        </div>
       </div>
+    `;
+    chat.appendChild(wrap);
+    wrap.querySelector('#btn-redraw').onclick = () => { wrap.remove(); drawOmikuji(true); };
+    wrap.querySelector('#btn-restart').onclick = restart;
+    // 結果は2枚構成なので、末尾ではなく1枚目（運勢札）の頭が見える位置へスクロール
+    // 固定ヘッダーの高さ分をscroll-marginで確保しないと運勢札がヘッダーの裏に隠れる
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const header = document.querySelector('header');
+        wrap.style.scrollMarginTop = ((header ? header.offsetHeight : 0) + 12) + 'px';
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
 
-      <div class="result-oneline-marks">― ・ ―</div>
-      <div class="result-oneline">${escapeHtml(typeData.oneline)}</div>
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
 
-      <div class="result-hashtags">#投資家タイプ診断　#AkamiStudio</div>
+  function restart() {
+    chat.innerHTML = '';
+    state = { qIndex: 0, answerIdx: [], typeKey: null };
+    showIntro();
+  }
 
-      <div class="actions">
-        <button class="btn-restart" onclick="restart()">もう一度診断する</button>
-      </div>
-    </div>
-  `;
-  chat.appendChild(wrap);
-  scrollChat();
+  showIntro();
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
-
-function restart() {
-  chat.innerHTML = '';
-  state = { type: null, flavor: null };
-  showQuestion('intro');
-}
-
-showQuestion('intro');
 </script>
 </body>
 </html>
